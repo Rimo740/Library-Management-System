@@ -1,0 +1,19 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h2>Member Dashboard</h2>
+<div class="card card-gradient-red">
+    <div class="card-title">Lent Books</div>
+    <div class="card-value">@ViewBag.LentBooks</div>
+    <a href="/Member/LentBooks" class="btn">More</a>
+</div>
+<div class="card card-gradient-blue">
+    <div class="card-title">Read Books</div>
+    <div class="card-value">@ViewBag.ReadBooks</div>
+    <a href="/Member/ReadBooks" class="btn">More</a>
+</div>
+<div class="card card-gradient-red">
+    <div class="card-title">Available Books</div>
+    <div class="card-value">@ViewBag.AvailableBooks</div>
+    <a href="/Member/AvailableBooks" class="btn">More</a>
+</div>

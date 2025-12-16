@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h2>Add Book</h2>
+<form method="post">
+    <label>Title</label>
+    <input name="title" required />
+    <label>Author</label>
+    <input name="author" required />
+    <label>Quantity</label>
+    <input name="quantity" type="number" min="1" required />
+    <div class="form-actions">
+        <button class="btn btn-blue" type="submit">Add</button>
+        <a href="/Admin/Books" class="btn btn-red">Back</a>
+    </div>
+</form>
+

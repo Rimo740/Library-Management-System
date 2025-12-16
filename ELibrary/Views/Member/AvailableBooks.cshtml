@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "_Layout";
+    var books = (List<Book>)Model;
+}
+<h2>Available Books</h2>
+@if (TempData["Error"] != null)
+{
+    <div class="card card-red">@TempData["Error"]</div>
+}
+<table>
+    <tr><th>Title</th><th>Author</th><th>Quantity</th><th>Action</th></tr>
+    @foreach (var b in books)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Quantity</td>
+            <td>
+                <div class="table-actions">
+                    <form method="post" asp-action="Borrow" asp-route-bookId="@b.Id">
+                        <button class="btn btn-green" type="submit">Borrow</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    }
+</table>
+<a href="/Member/Index" class="btn btn-blue">Back</a>

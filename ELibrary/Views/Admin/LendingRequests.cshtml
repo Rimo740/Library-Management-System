@@ -1,0 +1,29 @@
+﻿@{
+    Layout = "_Layout";
+    var requests = (List<Lending>)Model;
+}
+<h2>Lending Requests</h2>
+<table>
+    <tr><th>Book</th><th>Member</th><th>Request Date</th></tr>
+    @foreach (var r in requests)
+    {
+        <tr>
+            <td>@r.Book.Title</td>
+            <td>@r.User.Name</td>
+            <td>@r.RequestDate.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="table-actions">
+                    <form method="post" asp-action="ApproveLending" asp-route-id="@r.Id">
+                        <button class="btn btn-green" type="submit">Approve</button>
+                    </form>
+                    <form method="post" asp-action="RejectLending" asp-route-id="@r.Id">
+                        <button class="btn btn-red" type="submit">Reject</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    }
+</table>
+<a href="/Admin/Index" class="btn btn-blue">Back</a>

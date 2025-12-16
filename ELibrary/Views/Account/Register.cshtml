@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h2>Register as Member</h2>
+@if (ViewBag.Error != null)
+{
+    <div class="card card-red">@ViewBag.Error</div>
+}
+<form method="post">
+    <label>Name</label>
+    <input name="name" required />
+    <label>Email</label>
+    <input name="email" required />
+    <label>Password</label>
+    <input name="password" type="password" required />
+    <div class="form-actions">
+        <button class="btn btn-red" type="submit">Register</button>
+        <a href="/Account/Login" class="btn btn-blue">Back to Login</a>
+    </div>
+</form>

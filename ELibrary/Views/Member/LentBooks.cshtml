@@ -1,0 +1,21 @@
+﻿@{
+    Layout = "_Layout";
+    var books = (List<Lending>)Model;
+}
+<h2>Lent Books</h2>
+<table>
+    <tr><th>Title</th><th>Author</th><th>Action</th></tr>
+    @foreach (var l in books)
+    {
+        <tr>
+            <td>@l.Book.Title</td>
+            <td>@l.Book.Author</td>
+            <td>
+                <form method="post" asp-action="Return" asp-route-lendingId="@l.Id" style="display:inline">
+                    <button class="btn btn-purple" type="submit">Return</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
+<a href="/Member/Index" class="btn btn-blue">Back</a>

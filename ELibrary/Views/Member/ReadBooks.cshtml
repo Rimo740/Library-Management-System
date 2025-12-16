@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "_Layout";
+    var books = (List<Lending>)Model;
+}
+<h2>Read Books</h2>
+<table>
+    <tr><th>Title</th><th>Author</th><th>Returned On</th></tr>
+    @foreach (var l in books)
+    {
+        <tr>
+            <td>@l.Book.Title</td>
+            <td>@l.Book.Author</td>
+            <td>@l.ReturnDate?.ToShortDateString()</td>
+        </tr>
+    }
+</table>
+<a href="/Member/Index" class="btn btn-blue">Back</a>

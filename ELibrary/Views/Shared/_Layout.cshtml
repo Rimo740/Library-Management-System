@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ELibrary</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="dark-bg">
+    <div class="navbar">
+        <div class="nav-left">
+            <a class="nav-brand" href="/">ELibrary</a>
+            <div class="nav-links">
+                @* <a href="/" class="@(Context.Request.Path == "/" ? "active" : "")">Home</a> *@
+                <a href="/Home/About" class="@(Context.Request.Path == "/Home/About" ? "active" : "")">About Us</a>
+                <a href="/Home/Privacy" class="@(Context.Request.Path == "/Home/Privacy" ? "active" : "")">Privacy</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                <a href="/Account/Logout" class="btn btn-logout">Logout</a>
+            }
+            else
+            {
+                <a href="/Account/Login" class="btn btn-login">Login</a>
+            }
+        </div>
+    </div>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+﻿@{
+    Layout = "_Layout";
+    var books = (List<Book>)Model;
+}
+<h2>Books</h2>
+<a href="/Admin/AddBook" class="btn btn-green">Add Book</a>
+<table>
+    <tr><th>Title</th><th>Author</th><th>Quantity</th></tr>
+    @foreach (var b in books)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.Quantity</td>
+        </tr>
+    }
+</table>
+<a href="/Admin/Index" class="btn btn-blue">Back</a>

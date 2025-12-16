@@ -1,0 +1,16 @@
+﻿@{
+    Layout = "_Layout";
+    var members = (List<User>)Model;
+}
+<h2>Members</h2>
+<table>
+    <tr><th>Name</th><th>Email</th></tr>
+    @foreach (var m in members)
+    {
+        <tr>
+            <td>@m.Name</td>
+            <td>@m.Email</td>
+        </tr>
+    }
+</table>
+<a href="/Admin/Index" class="btn btn-blue">Back</a>
